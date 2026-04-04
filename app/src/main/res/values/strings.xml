@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">Project Igloo</string>
+    <string name="app_subtitle">Stay focused, stay cool</string>
+
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_label">Project Igloo App Blocker</string>
+    <string name="accessibility_service_description">Project Igloo uses this service to block distracting apps during your focus sessions, helping your polar bear build a beautiful igloo.</string>
+
+    <!-- Main Screen (Forest-like) -->
+    <string name="start_building_today">Start building today!</string>
+    <string name="tag_focus">Focus</string>
+    <string name="btn_build">Build</string>
+    <string name="coin_count">%d</string>
+
+    <!-- Main Activity (kept for compat) -->
+    <string name="how_long_focus">How long will you focus?</string>
+    <string name="btn_select_apps">Select Apps to Block</string>
+    <string name="btn_start_session">Build</string>
+    <string name="no_apps_selected">No apps selected</string>
+    <plurals name="apps_selected">
+        <item quantity="one">%d app selected</item>
+        <item quantity="other">%d apps selected</item>
+    </plurals>
+
+    <!-- Focus Session Activity -->
+    <string name="focus_session_default_title">Focus Session</string>
+    <string name="focus_session_title">%d min Focus Session</string>
+    <string name="btn_give_up">Give Up</string>
+    <string name="session_complete_message">Amazing! Your igloo is built!</string>
+    <string name="session_failed_message">The igloo crumbled… Try again soon!</string>
+
+    <!-- Motivation Messages -->
+    <string name="motivation_start">Stay focused! Your polar bear is ready!</string>
+    <string name="motivation_quarter">Great start! Keep going, stay cool!</string>
+    <string name="motivation_half">Halfway there! Your igloo is taking shape!</string>
+    <string name="motivation_almost">Almost done! One last push!</string>
+    <string name="motivation_final">Incredible! Your polar bear is proud!</string>
+
+    <!-- App Select Activity -->
+    <string name="title_select_apps">Apps to Block</string>
+    <string name="btn_save">Save</string>
+
+    <!-- Collection (kept for activity_collection.xml compat) -->
+    <string name="title_collection">My Collection</string>
+
+    <!-- My Igloos (Forest section) -->
+    <string name="title_my_igloos">My Igloos</string>
+    <string name="igloos_built">%d igloos built</string>
+    <string name="focus_minutes">%d min focused</string>
+    <string name="empty_igloos">Complete focus sessions to grow your igloo village!</string>
+    <string name="igloo_completed">Completed · %d min</string>
+    <string name="igloo_failed">Failed · %d min</string>
+    <string name="stats_total_sessions">%d sessions</string>
+    <string name="stats_total_minutes">%d min</string>
+    <string name="stats_sessions_label">Completed</string>
+    <string name="stats_minutes_label">Focus Time</string>
+    <string name="empty_collection">Complete focus sessions to grow your polar bear family!</string>
+    <string name="collection_item_duration">%d min</string>
+
+    <!-- Bear Types -->
+    <string name="bear_type_small">Polar Cub</string>
+    <string name="bear_type_medium">Young Bear</string>
+    <string name="bear_type_large">Adult Bear</string>
+    <string name="bear_type_epic">Epic Bear</string>
+
+    <!-- Navigation Drawer -->
+    <string name="nav_my_igloos">My Igloos</string>
+    <string name="nav_timeline">Timeline</string>
+    <string name="nav_time_guard">Time Guard</string>
+    <string name="nav_mindful_space">Mindful Space</string>
+    <string name="nav_tags">Tags</string>
+    <string name="nav_friends">Friends</string>
+    <string name="nav_achievements">Achievements</string>
+    <string name="nav_store">Store</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_header_title">Project Igloo</string>
+    <string name="nav_drawer_open">Open navigation drawer</string>
+    <string name="nav_drawer_close">Close navigation drawer</string>
+    <string name="badge_new">NEW</string>
+
+    <!-- Blocking Overlay -->
+    <string name="blocking_title">Your polar bear needs you!</string>
+    <string name="blocking_subtitle">Return to your focus session — your igloo won\'t build itself!</string>
+    <string name="btn_return_to_focus">Go Back to Focus</string>
+    <string name="btn_give_up_session">Give Up Session</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_accessibility_title">Enable App Blocking</string>
+    <string name="dialog_accessibility_message">Project Igloo needs the Accessibility Service enabled to block distracting apps during your focus session. Please find "Project Igloo App Blocker" in the Accessibility settings and enable it.</string>
+    <string name="dialog_overlay_title">Overlay Permission Needed</string>
+    <string name="dialog_overlay_message">Project Igloo needs to display over other apps to block distracting apps. Please grant this permission in the next screen.</string>
+    <string name="dialog_go_to_settings">Go to Settings</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_give_up_title">Give Up?</string>
+    <string name="dialog_give_up_message">Your polar bear will be sad and the igloo will stay incomplete. Are you sure you want to give up?</string>
+    <string name="dialog_give_up_confirm">Give Up</string>
+    <string name="dialog_give_up_cancel">Keep Going!</string>
+
+    <!-- Permissions -->
+    <string name="overlay_permission_denied">Overlay permission is needed to block apps during focus sessions.</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_polar_bear">Polar bear illustration</string>
+    <string name="cd_blocking_bear">Stern polar bear blocking your path</string>
+    <string name="cd_app_icon">App icon</string>
+    <string name="cd_collection_bear">Polar bear in collection</string>
+
+    <!-- Menu -->
+    <string name="menu_collection">My Collection</string>
+    <string name="menu_settings">Settings</string>
+
+    <!-- Store -->
+    <string name="tab_store">Store</string>
+    <string name="buy_igloo">Buy</string>
+    <string name="owned_igloo">Owned</string>
+    <string name="insufficient_funds">Not enough hooks!</string>
+
+    <!-- Time Guard -->
+    <string name="title_time_guard">Time Guard</string>
+</resources>

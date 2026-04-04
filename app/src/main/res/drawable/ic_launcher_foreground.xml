@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app/src/main/res/drawable/ic_launcher_foreground.xml -->
+<!-- Launcher icon: simple polar bear face on ice blue background -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Bear head -->
+    <path
+        android:pathData="M20,54 Q20,30 54,24 Q88,30 88,54 Q88,78 54,84 Q20,78 20,54Z"
+        android:fillColor="#F5F9FC" />
+
+    <!-- Left ear -->
+    <path android:pathData="M26,34 Q20,22 30,18 Q40,14 42,28Z" android:fillColor="#F0F4F8" />
+    <path android:pathData="M28,32 Q24,24 30,21 Q36,18 37,27Z" android:fillColor="#FFCDD2" android:fillAlpha="0.8" />
+
+    <!-- Right ear -->
+    <path android:pathData="M82,34 Q88,22 78,18 Q68,14 66,28Z" android:fillColor="#F0F4F8" />
+    <path android:pathData="M80,32 Q84,24 78,21 Q72,18 71,27Z" android:fillColor="#FFCDD2" android:fillAlpha="0.8" />
+
+    <!-- Eyes -->
+    <path android:pathData="M34,50 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" android:fillColor="#1A2E3A" />
+    <path android:pathData="M40,48 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" android:fillColor="#FFFFFF" />
+    <path android:pathData="M62,50 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" android:fillColor="#1A2E3A" />
+    <path android:pathData="M68,48 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" android:fillColor="#FFFFFF" />
+
+    <!-- Nose -->
+    <path android:pathData="M48,60 Q54,55 60,60 Q57,66 54,66 Q51,66 48,60Z" android:fillColor="#2A4A5A" />
+
+    <!-- Smile -->
+    <path android:pathData="M44,68 Q54,76 64,68" android:strokeColor="#2A4A5A" android:strokeWidth="3" android:fillColor="#00000000" android:strokeLineCap="round" />
+
+    <!-- Cheeks -->
+    <path android:pathData="M25,60 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" android:fillColor="#FFB3C1" android:fillAlpha="0.5" />
+    <path android:pathData="M69,60 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" android:fillColor="#FFB3C1" android:fillAlpha="0.5" />
+
+</vector>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Igloo Light Theme (HTML Design) ===== -->
+    <!-- Background / Surface -->
+    <color name="igloo_background">#F5FAFF</color>
+    <color name="on_background">#151D22</color>
+    <color name="black_fixed">#151D22</color>
+
+    <!-- Primary (teal) -->
+    <color name="primary">#37656B</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#B0E0E6</color>
+    <color name="primary_fixed">#BBEBF1</color>
+    <color name="primary_fixed_dim">#9FCFD5</color>
+    <color name="on_primary_container">#36656A</color>
+    <color name="on_primary_fixed">#001F23</color>
+    <color name="on_primary_fixed_variant">#1D4D53</color>
+
+    <!-- Secondary (warm olive) -->
+    <color name="secondary">#636037</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#F4EED4</color>
+    <color name="secondary_fixed">#EAE4B1</color>
+    <color name="secondary_fixed_dim">#CDC897</color>
+    <color name="on_secondary_container">#67643B</color>
+    <color name="on_secondary_fixed">#1E1C00</color>
+    <color name="on_secondary_fixed_variant">#4B4822</color>
+
+    <!-- Tertiary -->
+    <color name="tertiary">#476083</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="tertiary_container">#C2D9FF</color>
+    <color name="tertiary_fixed">#D4E3FF</color>
+    <color name="tertiary_fixed_dim">#AFC8F0</color>
+    <color name="on_tertiary_container">#465F82</color>
+    <color name="on_tertiary_fixed">#001C3A</color>
+    <color name="on_tertiary_fixed_variant">#2F486A</color>
+
+    <!-- Surface scale -->
+    <color name="surface">#F5FAFF</color>
+    <color name="surface_bright">#F5FAFF</color>
+    <color name="surface_dim">#D3DBE2</color>
+    <color name="surface_variant">#DBE4EA</color>
+    <color name="surface_container_lowest">#FFFFFF</color>
+    <color name="surface_container_low">#EDF5FC</color>
+    <color name="surface_container">#E7EFF6</color>
+    <color name="surface_container_high">#E1E9F0</color>
+    <color name="surface_container_highest">#DBE4EA</color>
+    <color name="on_surface">#151D22</color>
+    <color name="on_surface_variant">#404849</color>
+    <color name="inverse_surface">#293137</color>
+    <color name="inverse_on_surface">#EAF2F9</color>
+
+    <!-- Outline -->
+    <color name="outline">#707979</color>
+    <color name="outline_variant">#C0C8C9</color>
+
+    <!-- Error -->
+    <color name="error">#BA1A1A</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="on_error_container">#93000A</color>
+
+    <!-- Bottom nav active tab -->
+    <color name="tab_active_bg">#F4EED4</color>
+
+    <!-- White variants (kept for focus/blocking screens) -->
+    <color name="white_80">#CCFFFFFF</color>
+    <color name="white_50">#80FFFFFF</color>
+    <color name="white_30">#4DFFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+
+    <!-- ===== Legacy colours — kept for FocusSessionActivity / BlockingOverlayActivity ===== -->
+    <color name="forest_green">#4BAE8A</color>
+    <color name="forest_green_dark">#3A9070</color>
+    <color name="forest_green_light">#5CBD9B</color>
+    <color name="forest_green_btn">#42A37D</color>
+    <color name="coin_gold">#F5A623</color>
+    <color name="coin_gold_dark">#D4891A</color>
+    <color name="timer_cream">#F0EDD4</color>
+    <color name="timer_track">#1A151D22</color>
+    <color name="timer_progress">#151D22</color>
+    <color name="timer_thumb">#151D22</color>
+    <color name="badge_new_bg">#F5D020</color>
+    <color name="badge_new_text">#5A4000</color>
+    <color name="session_failed_tint">#80FFFFFF</color>
+    <color name="primary_variant">#3A9070</color>
+    <color name="primary_dark">#2D7A5A</color>
+    <color name="on_primary_old">#FFFFFF</color>
+    <color name="secondary_variant">#5AAF60</color>
+    <color name="background">#F5FAFF</color>
+    <color name="chip_selected_bg">#37656B</color>
+    <color name="chip_unselected_bg">#40FFFFFF</color>
+    <color name="chip_selected_text">#FFFFFF</color>
+    <color name="chip_unselected_text">#FFFFFF</color>
+    <color name="switch_thumb_on">#37656B</color>
+    <color name="switch_thumb_off">#B0BEC5</color>
+    <color name="switch_track_on">#B0E0E6</color>
+    <color name="switch_track_off">#E0E0E0</color>
+    <color name="bear_small">#A0D8C0</color>
+    <color name="bear_medium">#4BAE8A</color>
+    <color name="bear_large">#3A9070</color>
+    <color name="bear_epic">#BEDE5A</color>
+    <color name="overlay_bg">#CC1A3A1A</color>
+    <color name="status_bar">#F5FAFF</color>
+</resources>

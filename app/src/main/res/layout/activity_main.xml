@@ -1,0 +1,1049 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- activity_main.xml — Igloo Focus Timer (HTML-matched design, 3-tab bottom nav) -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/igloo_background"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.MainActivity">
+
+    <!-- ══════════════════════════════════════════════════════
+         HEADER (fixed top)
+         ══════════════════════════════════════════════════════ -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:background="@color/igloo_background"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Currency pill (hook icon + count) — left -->
+        <LinearLayout
+            android:id="@+id/currencyLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_currency_pill"
+            android:paddingStart="8dp"
+            android:paddingEnd="12dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_currency_hook"
+                app:tint="@color/on_background"
+                android:scaleType="centerInside"
+                android:contentDescription="Currency"
+                android:layout_marginEnd="4dp" />
+
+            <TextView
+                android:id="@+id/tvCurrencyCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/black_fixed"
+                android:fontFamily="@font/plus_jakarta_sans"
+                tools:text="42" />
+
+        </LinearLayout>
+
+        <!-- "Igloo" title — absolutely centred on screen -->
+        <TextView
+            android:id="@+id/tvAppTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Igloo"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/black_fixed"
+            android:fontFamily="@font/plus_jakarta_sans"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Settings — right -->
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_settings"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Settings"
+            android:padding="4dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB CONTENT
+         ══════════════════════════════════════════════════════ -->
+    <ViewFlipper
+        android:id="@+id/viewFlipper"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavFrame"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- ──────────────────────────────────────────────────
+             TAB 0 — TIMER
+             ────────────────────────────────────────────────── -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- Circular timer ring + time text centred inside -->
+            <FrameLayout
+                android:id="@+id/timerContainer"
+                android:layout_width="288dp"
+                android:layout_height="288dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/ivIglooImage"
+                app:layout_constraintVertical_chainStyle="packed"
+                app:layout_constraintVertical_bias="0.38">
+
+                <com.igloo.focusapp.ui.CircularTimerView
+                    android:id="@+id/circularTimer"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/tvSelectedTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="25:00"
+                        android:textSize="80sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black_fixed"
+                        android:letterSpacing="-0.04"
+                        android:fontFamily="@font/plus_jakarta_sans"
+                        tools:text="25:00" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FOCUSING SESSION"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/on_surface_variant"
+                        android:letterSpacing="0.18"
+                        android:fontFamily="@font/plus_jakarta_sans"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <!-- Bear mascot illustration -->
+            <ImageView
+                android:id="@+id/ivIglooImage"
+                android:layout_width="228dp"
+                android:layout_height="228dp"
+                android:src="@drawable/bear_mascot"
+                android:scaleType="centerInside"
+                android:contentDescription="Bear mascot"
+                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@id/timerContainer"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/btnStartSession" />
+
+            <!-- Start Focus button (warm clay yellow) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartSession"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:text="Start Focus"
+                android:textColor="#FF151D22"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:layout_marginBottom="16dp"
+                app:backgroundTint="@color/secondary_container"
+                app:cornerRadius="30dp"
+                app:icon="@drawable/ic_timer_clock"
+                app:iconTint="#FF151D22"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:elevation="6dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ivIglooImage" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ──────────────────────────────────────────────────
+             TAB 1 — VILLAGE (New Design)
+             ────────────────────────────────────────────────── -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/villageScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:scrollbarStyle="outsideOverlay">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="24dp"
+                android:paddingBottom="40dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Your Village"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black_fixed"
+                    android:fontFamily="@font/plus_jakarta_sans" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="A growing collection of your focus time."
+                    android:textSize="15sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="24dp" />
+
+                <!-- 1. Latest Arrival Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardLatestArrival"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    app:cardCornerRadius="32dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    android:layout_marginBottom="20dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_village_card_arrival">
+
+                        <!-- Igloo background image placeholder -->
+                        <ImageView
+                            android:id="@+id/ivLatestIglooBg"
+                            android:layout_width="200dp"
+                            android:layout_height="200dp"
+                            android:src="@drawable/bear_mascot"
+                            android:alpha="0.2"
+                            android:scaleType="centerCrop"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            android:layout_marginEnd="-40dp"
+                            android:layout_marginBottom="-40dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="24dp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="LATEST ARRIVAL"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:textColor="#5A4000"
+                                android:background="@drawable/bg_badge_latest"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:letterSpacing="0.05" />
+
+                            <TextView
+                                android:id="@+id/tvLatestArrivalTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="The Summit Lodge"
+                                android:textSize="24sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black_fixed"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:layout_marginTop="12dp" />
+
+                            <TextView
+                                android:id="@+id/tvLatestArrivalDesc"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="90 min Focus Session • Completed Today"
+                                android:textSize="14sp"
+                                android:textColor="@color/on_surface_variant"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:layout_marginTop="4dp" />
+
+                        </LinearLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 2. Total Inhabitants Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="32dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    android:layout_marginBottom="20dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_village_card_inhabitants"
+                        android:padding="24dp">
+
+                        <TextView
+                            android:id="@+id/labelInhabitants"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TOTAL INHABITANTS"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/on_primary_container"
+                            android:alpha="0.7"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:letterSpacing="0.05"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tvTotalInhabitants"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="24"
+                            android:textSize="56sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black_fixed"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:includeFontPadding="false"
+                            app:layout_constraintTop_toBottomOf="@id/labelInhabitants"
+                            app:layout_constraintStart_toStartOf="parent"
+                            android:layout_marginTop="4dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Active focus blocks earned"
+                            android:textSize="14sp"
+                            android:textColor="@color/on_surface_variant"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            app:layout_constraintTop_toBottomOf="@id/tvTotalInhabitants"
+                            app:layout_constraintStart_toStartOf="parent"
+                            android:layout_marginTop="4dp" />
+
+                        <!-- Decorative Snowflake icon -->
+                        <ImageView
+                            android:layout_width="100dp"
+                            android:layout_height="100dp"
+                            android:src="@drawable/ic_mountain"
+                            android:alpha="0.1"
+                            app:tint="@color/on_primary_container"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            android:layout_marginEnd="-20dp"
+                            android:layout_marginBottom="-20dp" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 3. Civilization Section (2D Grid) -->
+                <LinearLayout
+                    android:id="@+id/villageNavLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:id="@+id/tvVillageTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Village Civilization"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black_fixed"
+                        android:fontFamily="@font/plus_jakarta_sans" />
+
+                    <ImageButton
+                        android:id="@+id/btnPrevVillage"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/ic_arrow_back"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Previous Village"
+                        android:visibility="gone"
+                        app:tint="@color/primary" />
+
+                    <ImageButton
+                        android:id="@+id/btnNextVillage"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/ic_chevron_right"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Next Village"
+                        android:visibility="gone"
+                        app:tint="@color/primary" />
+
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="32dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    android:layout_marginBottom="32dp">
+
+                    <com.igloo.focusapp.ui.VillageView
+                        android:id="@+id/villageView"
+                        android:layout_width="match_parent"
+                        android:layout_height="520dp" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- ──────────────────────────────────────────────────
+             TAB 2 — SHOP
+             ────────────────────────────────────────────────── -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="24dp"
+                android:paddingBottom="40dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Igloo Shop"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black_fixed"
+                    android:fontFamily="@font/plus_jakarta_sans" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Unlock new structures for your village."
+                    android:textSize="15sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="24dp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvStore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    tools:listitem="@layout/item_store_igloo" />
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- ──────────────────────────────────────────────────
+             TAB 3 — STATS
+             ────────────────────────────────────────────────── -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="24dp">
+
+                <!-- ── Hero: Total Focus Time ── -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:cardBackgroundColor="@color/secondary_container"
+                    android:layout_marginBottom="24dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingTop="28dp"
+                        android:paddingBottom="24dp"
+                        android:paddingHorizontal="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TOTAL FOCUS TIME"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/on_secondary_container"
+                            android:letterSpacing="0.15"
+                            android:fontFamily="@font/plus_jakarta_sans" />
+
+                        <!-- Hours + Minutes in a single row -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:baselineAligned="true"
+                            android:gravity="bottom"
+                            android:layout_marginTop="8dp">
+
+                            <TextView
+                                android:id="@+id/tvStatsHours"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="48sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black_fixed"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:includeFontPadding="false"
+                                tools:text="42" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="h"
+                                android:textSize="22sp"
+                                android:textColor="@color/on_surface_variant"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:layout_marginStart="2dp"
+                                android:layout_marginEnd="12dp" />
+
+                            <TextView
+                                android:id="@+id/tvStatsMinutes"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="48sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black_fixed"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:includeFontPadding="false"
+                                tools:text="18" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="m"
+                                android:textSize="22sp"
+                                android:textColor="@color/on_surface_variant"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:layout_marginStart="2dp" />
+
+                        </LinearLayout>
+
+                        <!-- Trend pill -->
+                        <LinearLayout
+                            android:id="@+id/pillWeekTrend"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:background="@drawable/bg_trend_pill"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="14dp"
+                            android:layout_marginTop="14dp">
+
+                            <TextView
+                                android:id="@+id/tvStatsTrend"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="12sp"
+                                android:textColor="@color/black_fixed"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                tools:text="↗ +12% from last week" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ── Weekly Activity ── -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Weekly Activity"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black_fixed"
+                    android:fontFamily="@font/plus_jakarta_sans" />
+
+                <TextView
+                    android:id="@+id/tvStatsAverage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="13sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="12dp"
+                    tools:text="Average: 0.0 hours / day" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:cardBackgroundColor="@color/surface_container_low"
+                    android:layout_marginBottom="16dp">
+
+                    <com.igloo.focusapp.ui.WeeklyBarChartView
+                        android:id="@+id/weeklyChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ── Bottom two stat cards ── -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Deep Sessions card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp"
+                        app:cardBackgroundColor="@color/surface_container_low"
+                        android:layout_marginEnd="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="18dp">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:src="@drawable/ic_timer_clock"
+                                app:tint="@color/primary"
+                                android:contentDescription="Sessions"
+                                android:layout_marginBottom="16dp" />
+
+                            <TextView
+                                android:id="@+id/tvStatsDeepSessions"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="32sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black_fixed"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:includeFontPadding="false"
+                                tools:text="14" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="DEEP SESSIONS"
+                                android:textSize="10sp"
+                                android:textColor="@color/on_surface_variant"
+                                android:letterSpacing="0.08"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:layout_marginTop="4dp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Goal Completion card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp"
+                        app:cardBackgroundColor="@color/surface_container_low"
+                        android:layout_marginStart="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="18dp">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:src="@drawable/ic_bar_chart"
+                                app:tint="@color/secondary"
+                                android:contentDescription="Completion"
+                                android:layout_marginBottom="16dp" />
+
+                            <TextView
+                                android:id="@+id/tvStatsGoalCompletion"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="32sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black_fixed"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:includeFontPadding="false"
+                                tools:text="92%" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="GOAL COMPLETION"
+                                android:textSize="10sp"
+                                android:textColor="@color/on_surface_variant"
+                                android:letterSpacing="0.08"
+                                android:fontFamily="@font/plus_jakarta_sans"
+                                android:layout_marginTop="4dp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- 5. Friends / Social Section -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/layoutFriends"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Social"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black_fixed"
+                    android:fontFamily="@font/plus_jakarta_sans" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Visit friends to see their civilizations!"
+                    android:textSize="14sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="24dp" />
+
+                <!-- Add Friend Section -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/outline_variant"
+                    app:cardBackgroundColor="@color/surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="8dp"
+                        android:gravity="center_vertical">
+
+                        <EditText
+                            android:id="@+id/etFriendEmail"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="Friend's email"
+                            android:background="@android:color/transparent"
+                            android:padding="12dp"
+                            android:inputType="textEmailAddress"
+                            android:textSize="14sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAddFriend"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Add"
+                            app:cornerRadius="16dp" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Friends"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="12dp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvFriends"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    tools:listitem="@layout/item_friend" />
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+    </ViewFlipper>
+
+    <!-- ══════════════════════════════════════════════════════
+         FLOATING BOTTOM NAVIGATION
+         FIX: outlineProvider="background" makes the elevation
+         shadow follow the pill shape instead of a rectangle.
+         ══════════════════════════════════════════════════════ -->
+    <FrameLayout
+        android:id="@+id/bottomNavFrame"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp"
+        android:paddingTop="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_bottom_nav_pill"
+            android:elevation="0dp"
+            android:outlineProvider="none"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp">
+
+            <!-- Timer tab -->
+            <LinearLayout
+                android:id="@+id/tabTimer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/bg_tab_active"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:id="@+id/icTabTimer"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_timer_clock"
+                    app:tint="#FF151D22"
+                    android:contentDescription="Timer" />
+
+                <TextView
+                    android:id="@+id/tvTabTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Timer"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#FF151D22"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:layout_marginTop="2dp" />
+
+            </LinearLayout>
+
+            <!-- Village tab -->
+            <LinearLayout
+                android:id="@+id/tabVillage"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:id="@+id/icTabVillage"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_mountain"
+                    app:tint="@color/on_surface_variant"
+                    android:contentDescription="Village" />
+
+                <TextView
+                    android:id="@+id/tvTabVillage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Village"
+                    android:textSize="12sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:layout_marginTop="2dp" />
+
+            </LinearLayout>
+
+            <!-- Shop tab -->
+            <LinearLayout
+                android:id="@+id/tabStore"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:id="@+id/icTabStore"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_shop"
+                    app:tint="@color/on_surface_variant"
+                    android:contentDescription="Shop" />
+
+                <TextView
+                    android:id="@+id/tvTabStore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Shop"
+                    android:textSize="12sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:layout_marginTop="2dp" />
+
+            </LinearLayout>
+
+            <!-- Stats tab -->
+            <LinearLayout
+                android:id="@+id/tabStats"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:id="@+id/icTabStats"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_bar_chart"
+                    app:tint="@color/on_surface_variant"
+                    android:contentDescription="Stats" />
+
+                <TextView
+                    android:id="@+id/tvTabStats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Stats"
+                    android:textSize="12sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:layout_marginTop="2dp" />
+
+            </LinearLayout>
+
+            <!-- Friends tab -->
+            <LinearLayout
+                android:id="@+id/tabFriends"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:id="@+id/icTabFriends"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_people"
+                    app:tint="@color/on_surface_variant"
+                    android:contentDescription="Friends" />
+
+                <TextView
+                    android:id="@+id/tvTabFriends"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Social"
+                    android:textSize="12sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:layout_marginTop="2dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

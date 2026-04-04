@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Igloo Palette -->
+    <color name="igloo_background">#0F1519</color>
+    <color name="on_background">#D8EAF2</color>
+    <color name="black_fixed">#151D22</color>
+
+    <color name="primary">#5BB5BD</color>
+    <color name="on_primary">#003033</color>
+    <color name="primary_container">#1A3840</color>
+    <color name="on_primary_container">#A8DADE</color>
+
+    <color name="secondary">#C8C299</color>
+    <color name="on_secondary">#312E12</color>
+    <color name="secondary_container">#F4EED4</color>
+    <color name="on_secondary_container">#67643B</color>
+
+    <color name="tertiary">#AFC8F0</color>
+    <color name="on_tertiary">#1B3150</color>
+    <color name="tertiary_container">#2F486A</color>
+    <color name="on_tertiary_container">#D4E3FF</color>
+
+    <color name="surface">#0F1519</color>
+    <color name="surface_bright">#1E2A32</color>
+    <color name="surface_dim">#0F1519</color>
+    <color name="surface_variant">#1C2A35</color>
+    <color name="surface_container_lowest">#0F1519</color>
+    <color name="surface_container_low">#171E24</color>
+    <color name="surface_container">#1C2530</color>
+    <color name="surface_container_high">#222C38</color>
+    <color name="surface_container_highest">#2A3540</color>
+    <color name="on_surface">#D8EAF2</color>
+    <color name="on_surface_variant">#7FA8BE</color>
+    <color name="inverse_surface">#D8EAF2</color>
+    <color name="inverse_on_surface">#0F1519</color>
+
+    <color name="outline">#5A7A8A</color>
+    <color name="outline_variant">#2C3E4A</color>
+
+    <color name="error">#FFB4AB</color>
+    <color name="on_error">#690005</color>
+    <color name="error_container">#93000A</color>
+    <color name="on_error_container">#FFDAD6</color>
+
+    <color name="tab_active_bg">#F4EED4</color>
+    <color name="timer_cream">#1C2035</color>
+    <color name="timer_track">#1AD8EAF2</color>
+    <color name="timer_progress">#D8EAF2</color>
+    <color name="timer_thumb">#D8EAF2</color>
+
+    <color name="switch_thumb_on">#5BB5BD</color>
+    <color name="switch_thumb_off">#5A6470</color>
+    <color name="switch_track_on">#2D6368</color>
+    <color name="switch_track_off">#2A3540</color>
+
+    <color name="chip_selected_bg">#5BB5BD</color>
+    <color name="chip_unselected_bg">#283040</color>
+    <color name="chip_selected_text">#003033</color>
+    <color name="chip_unselected_text">#D8EAF2</color>
+
+    <color name="background">#0F1519</color>
+    <color name="status_bar">#0F1519</color>
+</resources>

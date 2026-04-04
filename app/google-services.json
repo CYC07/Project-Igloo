@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "983402876796",
+    "project_id": "project-igloo-1930e",
+    "storage_bucket": "project-igloo-1930e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:983402876796:android:a672a01fd136c0e689def9",
+        "android_client_info": {
+          "package_name": "com.igloo.focusapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "983402876796-lh7aihio3u6qt94crltgfj1ueafp9t59.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.igloo.focusapp",
+            "certificate_hash": "c86859d0e481f3add9f54fae0630e96ea9033dba"
+          }
+        },
+        {
+          "client_id": "983402876796-esuf8038ukmgnaievq8nlkgepgn5ugsa.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDC1971zqOirOgnMrkTa5VGlORq1VjN7Dk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "983402876796-esuf8038ukmgnaievq8nlkgepgn5ugsa.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

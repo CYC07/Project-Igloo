@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app/src/main/res/values/colors_selectors.xml -->
+<!-- Color state list resources referenced from layout files -->
+<resources>
+    <!-- These are referenced as @color/chip_background_selector and @color/chip_text_selector
+         but must be defined as selector drawables in the drawable folder.
+         This file documents the selector resource names for reference. -->
+
+    <!-- Switch colors for programmatic use -->
+    <color name="switch_checked_thumb">#5BB8D4</color>
+    <color name="switch_unchecked_thumb">#B0BEC5</color>
+    <color name="switch_checked_track">#A8DBE8</color>
+    <color name="switch_unchecked_track">#E0E0E0</color>
+</resources>

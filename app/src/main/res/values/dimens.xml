@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app/src/main/res/values/dimens.xml -->
+<resources>
+    <!-- Spacing -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="spacing_xxl">48dp</dimen>
+
+    <!-- Bear image sizes -->
+    <dimen name="bear_size_main">200dp</dimen>
+    <dimen name="bear_size_session">160dp</dimen>
+    <dimen name="bear_size_blocking">160dp</dimen>
+    <dimen name="bear_size_collection">64dp</dimen>
+
+    <!-- Progress indicator -->
+    <dimen name="progress_circle_size">220dp</dimen>
+    <dimen name="progress_track_thickness">12dp</dimen>
+
+    <!-- Timer text -->
+    <dimen name="timer_text_size">64sp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="button_corner_radius">28dp</dimen>
+
+    <!-- Cards -->
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+
+    <!-- FAB -->
+    <dimen name="fab_margin">16dp</dimen>
+
+    <!-- Padding -->
+    <dimen name="screen_padding_horizontal">24dp</dimen>
+    <dimen name="screen_padding_vertical">16dp</dimen>
+
+    <!-- App bar -->
+    <dimen name="app_bar_elevation">4dp</dimen>
+
+    <!-- Collection grid -->
+    <dimen name="collection_grid_spacing">4dp</dimen>
+    <dimen name="collection_item_padding">8dp</dimen>
+
+    <!-- App list item -->
+    <dimen name="app_icon_size">48dp</dimen>
+    <dimen name="app_item_padding">12dp</dimen>
+
+    <!-- Igloo Forest landscape strip -->
+    <dimen name="igloo_landscape_size">80dp</dimen>
+    <dimen name="igloo_landscape_gap">8dp</dimen>
+</resources>
