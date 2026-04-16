@@ -29,3 +29,4 @@ graphify-out/
 .kotlin/
 igloo_beta_1.3.apk
 *.log
+app/google-services.json
